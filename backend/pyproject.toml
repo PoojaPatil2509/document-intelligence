@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "okf-rag"
+version = "0.1.0"
+description = "Document intelligence with an Open Knowledge Format (OKF) and a knowledge-graph memory layer, powered by open-source LLMs."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "openai>=1.54",          # OpenAI-compatible client for Ollama / vLLM / LM Studio
+    "pyyaml>=6.0",           # OKF frontmatter
+    "psycopg[binary]>=3.2",
+    "pgvector>=0.3",
+    "sqlalchemy>=2.0",
+    "neo4j>=5.25",
+    "redis>=5.2",
+    "pyjwt>=2.9",
+    "passlib[bcrypt]>=1.7",
+    "python-multipart>=0.0.12",
+    "pypdf>=5.1",
+    "python-docx>=1.1",
+    "beautifulsoup4>=4.12",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.7",
+]
+local-embeddings = [
+    "sentence-transformers>=3.3",   # alternative to Ollama embeddings (provider=local)
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
