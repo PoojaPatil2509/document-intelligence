@@ -37,6 +37,11 @@ class Settings(BaseSettings):
     # Uploads (shared between api and worker)
     uploads_dir: str = "./data/uploads"
 
+    # Live mode: a folder watcher auto-ingests files dropped into
+    # <watch_dir>/<owner-email>/ — turning the system into a continuous pipeline.
+    watch_dir: str = "./data/watch"
+    watch_interval_seconds: int = 5
+
     # Auth
     jwt_secret: str = "change-me-in-production"
     access_token_expire_minutes: int = 1440

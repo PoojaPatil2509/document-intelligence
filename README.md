@@ -142,6 +142,22 @@ For background processing at scale, enqueue jobs onto the Redis queue
 document. Either way, the generated bundle is just markdown you can open or
 `git diff`.
 
+### Live mode (continuous auto-ingest)
+
+Beyond manual upload, a **folder watcher** (`watcher` service, part of
+`docker compose up`) makes it a continuous pipeline: drop files into
+`data/watch/<your-email>/` and they're auto-ingested and indexed — no API call.
+
+```bash
+mkdir -p data/watch/me@example.com
+cp report.pdf data/watch/me@example.com/     # auto-detected within a few seconds
+# watcher enqueues -> worker parses/enriches/indexes -> appears under Knowledge.
+# Processed files move to data/watch/me@example.com/_processed/ (no re-ingest).
+```
+
+Point the watch folder at a synced directory (Dropbox/OneDrive/a network share)
+and new documents flow into the knowledge base automatically.
+
 ### Use the API
 
 All data is isolated per user. Register, log in, then call the endpoints with the
